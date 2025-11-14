@@ -1,0 +1,33 @@
+<!-- templates/results.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Results - Visual Product Matcher</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <a href="{{ url_for('index') }}" class="back">← Back</a>
+    <h1>Similar Products</h1>
+
+    <div class="query-preview">
+      <h3>Query Image</h3>
+      <img src="{{ query_image }}" alt="query" class="query-image">
+    </div>
+
+    <div class="results-grid">
+      {% for r in results %}
+      <div class="card">
+        <img src="{{ r.image_url }}" alt="{{ r.name }}">
+        <div class="card-body">
+          <h4>{{ r.name }}</h4>
+          <p class="category">{{ r.category }}</p>
+          <p class="score">Similarity: {{ '%.3f' % r.score }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

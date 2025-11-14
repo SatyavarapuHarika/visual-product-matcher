@@ -1,0 +1,50 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Visual Product Matcher</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Visual Product Matcher</h1>
+    <p>Upload an image or paste an image URL to find visually similar products.</p>
+
+    <form id="searchForm" action="{{ url_for('search') }}" method="post" enctype="multipart/form-data">
+      <div class="form-row">
+        <label>Upload image</label>
+        <input type="file" name="image_file" id="image_file" accept="image/*">
+      </div>
+
+      <div class="form-row">
+        <label>Or image URL</label>
+        <input type="url" name="image_url" id="image_url" placeholder="https://example.com/image.jpg">
+      </div>
+
+      <div class="form-row">
+        <label>Category (optional)</label>
+        <select name="category">
+          <option>All</option>
+          {% for c in categories %}
+            <option>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Top K results</label>
+        <input type="number" name="top_k" value="8" min="1" max="50">
+      </div>
+
+      <div class="form-row">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    <div id="preview" class="preview"></div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

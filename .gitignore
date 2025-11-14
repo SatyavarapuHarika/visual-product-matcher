@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+embeddings.pkl
+*.pkl
+.DS_Store
+*.log
